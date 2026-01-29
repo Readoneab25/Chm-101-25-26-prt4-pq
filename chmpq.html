@@ -1,0 +1,316 @@
+
+
+
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CHM 101 25/26 pq Interactive Quiz</title>
+  <style>
+    :root{--bg:#0f172a;--card:#111827;--accent:#06b6d4;--muted:#94a3b8;--white:#e6eef6}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:linear-gradient(180deg,#071022 0%, #071a2a 100%);color:var(--white);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:920px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    h1{margin:0;font-size:20px}
+    .meta{color:var(--muted);font-size:13px}
+    .card{background:rgba(255,255,255,0.03);padding:20px;border-radius:12px;margin-top:18px;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    .question{font-size:18px;margin-bottom:12px}
+    .choices{display:flex;flex-direction:column;gap:8px}
+    .choice{background:#072031;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .choice:hover{transform:translateY(-2px)}
+    .choice.selected{outline:3px solid rgba(6,182,212,0.12);background:#2babff}
+    .controls{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+    button{background:var(--accent);color:#042029;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+    button.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--white)}
+    .progress{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#60a5fa);width:0%}
+    .footer{margin-top:16px;color:var(--muted);font-size:13px}
+    .result{padding:18px;border-radius:10px;background:linear-gradient(180deg, rgba(2,6,23,0.85), rgba(2,6,23,0.6));}
+    .review{margin-top:12px}
+    .q-review{background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;margin-bottom:10px}
+    @media(max-width:560px){.wrap{padding:12px}h1{font-size:18px}.question{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>CHM 101 25/26 pq  Interactive MCQ Quiz PRT 4</h1>
+        <div class="meta">20 multiple-choice questions </div>
+      </div>
+    </header><div class="card" id="quiz-card">
+  <div class="progress" aria-hidden><i id="progress-bar"></i></div>
+  <div style="height:14px"></div>
+  <div id="q-area">
+    </div>
+
+  <div class="controls">
+    <div style="display:flex;gap:8px">
+      <button id="prevBtn" class="secondary">Previous</button>
+      <button id="nextBtn">Next</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <button id="submitBtn" class="secondary">Submit</button>
+      <div style="color:var(--muted);font-size:13px">Q <span id="q-num">1</span> / <span id="q-total">10</span></div>
+    </div>
+  </div>
+
+  <div class="footer">Tip: Select an answer and press Next. You can review answers after submission.</div>
+</div>
+
+<div id="result-area" style="display:none" class="card">
+  <div class="result">
+    <h2 id="score-title"></h2>
+    <p id="score-summary" class="meta"></p>
+  </div>
+  <div class="review" id="review-list"></div>
+  <div style="display:flex;gap:8px;margin-top:12px">
+    <button id="retryBtn">Retake Quiz</button>
+    <button id="exportBtn" class="secondary">Export Results</button>
+  </div>
+</div>
+<br><br><br>
+  <a href="https://wa.me/+2349036795652"><button>Contact The Developer</button></a>
+    <a href="https://wa.me/+2349036795652"><button>Support Project</button></a><br><br>
+   <button onclick="shareOnWhatsApp()">Share Quiz link via WhatsApp</button>
+  <h2>Designed by Readone</h2>
+  </div>
+   <script>
+      
+      
+
+
+
+
+
+
+
+
+
+
+
+
+const QUESTIONS = [
+  {
+    q: "Ice floats on water because of its:",
+    c: ["High volume", "Low density", "High density", "Low volume"],
+   a: 1,
+  },
+  {
+    q: "A system that can neither exchange energy nor matter with its surroundings is a/an:",
+    c: ["Open system", "Closed system", "Isolated system", "Homogeneous system"],
+   a: 2,
+  },
+  {
+    q: "Which of the following phase changes involves the highest change in heat (Enthalpy)?",
+    c: ["ΔH Fusion", "ΔH Evaporation", "ΔH Sublimation", "ΔH Condensation"],
+   a: 2, 
+  },
+  {
+    q: "At constant temperature and pressure, the heat that flows into a system is equal to:",
+    c: ["Entropy", "Enthalpy", "Internal energy", "Work"],
+    a: 1, 
+  },
+  {
+    q: "When work is done ON a system by the surroundings, the sign of work (W) is:",
+    c: ["Positive", "Negative", "Zero", "Neutral"],
+    a: 0,
+  },
+  {
+    q: "Which of the following states that 'no two electrons in an atom can have the same set of four identical quantum numbers'?",
+    c: ["Aufbau Principle", "Hund's Rule", "Pauli's Exclusion Principle", "Heisenberg Principle"],
+    a: 2, 
+  },
+  {
+    q: "Which of the following is considered a standard reference electrode?",
+    c: ["Silver-Silver Chloride", "Membrane electrode", "Zinc electrode", "Copper electrode"],
+    a: 0, 
+  },
+  {
+    q: "A small particle emitted 45 x 10^10 kJ of energy. This change is most likely:",
+    c: ["Biochemical", "Chemical", "Physical", "Nuclear"],
+    a: 3,
+  },
+  {
+    q: "The unit for a first-order reaction rate constant is:",
+    c: ["M/s", "s⁻¹", "M⁻¹s⁻¹", "M/s²"],
+    a: 1,
+  },
+  {
+    q: "Calculate the change in internal energy (ΔU) if a system loses 50J of heat and 150J of work is done ON the system.",
+    c: ["200 J", "100 J", "50 J", "-100 J"],
+    a: 1,
+  },
+  {
+    q: "Which of the following describes an 'isoelectronic' species?",
+    c: ["Same number of protons", "Same number of neutrons", "Same number of electrons", "Same mass number"],
+   a: 2,
+  },
+  {
+    q: "The shape of the S-orbital is:",
+    c: ["Planar", "Dumbbell", "Spherical", "Tetrahedral"],
+   a: 2,
+  },
+  {
+    q: "Which law states that the total enthalpy change of a reaction is independent of the route taken?",
+    c: ["Boyle's Law", "Hess's Law", "Faraday's Law", "Graham's Law"],
+    a: 1, 
+  },
+  {
+    q: "What is the molecular geometry of SO2?",
+    c: ["Linear", "Bent", "Trigonal planar", "Tetrahedral"],
+    a: 1, 
+  },
+  {
+    q: "Radioactive decay is typically a reaction of which order?",
+    c: ["Zero order", "First order", "Second order", "Third order"],
+    a: 1, 
+  },
+  {
+    q: "The experiment that determined the charge of an electron was the:",
+    c: ["Gold foil experiment", "Oil-drop experiment", "Discharge tube experiment", "Mass spectrometry"],
+    a: 1, 
+  },
+  {
+    q: "What is the unit of a zero-order reaction rate constant?",
+    c: ["s⁻¹", "M/s", "M⁻¹s⁻¹", "M⁻²s⁻¹"],
+    a: 1, 
+  },
+  {
+    q: "If ΔG is negative and E° is positive, the reaction is:",
+    c: ["Non-spontaneous", "At equilibrium", "Spontaneous", "Impossible"],
+    a: 2, 
+  },
+  {
+    q: "In Bohr's atomic model, the smallest radius (r) postulated for Hydrogen is:",
+    c: ["0.529 Å", "1.113 Å", "0.173 Å", "0.052 Å"],
+ a: 0, 
+  },
+  {
+    q: "Which of the following transition elements is found in group IIB?",
+    c: ["Scandium", "Zinc", "Iron", "Copper"],
+    a: 1,
+  }
+];
+
+
+        function shareOnWhatsApp() {
+        const message = "https://https://readoneab25.github.io/Bio-101-ecology-cell/";
+        const encodedMessage = encodeURIComponent(message);
+        const whatsappUrl = "whatsapp://send?text=" + encodedMessage;
+        window.open(whatsappUrl, '_blank');
+    }
+    
+   
+       
+    let state = { idx:0, answers: Array(QUESTIONS.length).fill(null) };
+const total = QUESTIONS.length;
+
+function renderQuestion(){
+  const area = document.getElementById('q-area');
+  const q = QUESTIONS[state.idx];
+  document.getElementById('q-num').textContent = state.idx+1;
+  document.getElementById('q-total').textContent = total;
+  const progress = Math.round((state.idx/total)*100);
+  document.getElementById('progress-bar').style.width = progress + '%';
+
+  area.innerHTML = '';
+  const qEl = document.createElement('div');
+  qEl.innerHTML = `<div class="question">${state.idx+1}. ${q.q}</div>`;
+  const choices = document.createElement('div'); choices.className='choices';
+  q.c.forEach((choice, i)=>{
+    const btn = document.createElement('div');
+    btn.className='choice'; btn.tabIndex=0; btn.textContent = String.fromCharCode(65+i)+'. '+choice;
+    if(state.answers[state.idx]===i) btn.classList.add('selected');
+    btn.addEventListener('click', ()=>{
+      // select
+      state.answers[state.idx]=i;
+      document.querySelectorAll('.choice').forEach(el=>el.classList.remove('selected'));
+      btn.classList.add('selected');
+    });
+    choices.appendChild(btn);
+  });
+  qEl.appendChild(choices);
+  area.appendChild(qEl);
+}
+
+document.getElementById('nextBtn').addEventListener('click', ()=>{
+  if(state.idx < total-1) state.idx++;
+  renderQuestion();
+});
+
+document.getElementById('prevBtn').addEventListener('click', ()=>{
+  if(state.idx > 0) state.idx--;
+  renderQuestion();
+});
+
+document.getElementById('submitBtn').addEventListener('click', ()=>{
+  // confirm and grade
+  const unanswered = state.answers.filter(a=>a===null).length;
+  if(unanswered>0){
+    if(!confirm(`You have ${unanswered} unanswered questions. Submit anyway?`)) return;
+  }
+  gradeQuiz();
+});
+
+function gradeQuiz(){
+  let correct=0;
+  const review = [];
+  for(let i=0;i<total;i++){
+    const user = state.answers[i];
+    const correctIdx = QUESTIONS[i].a;
+    const ok = user===correctIdx;
+    if(ok) correct++;
+    review.push({i, q:QUESTIONS[i].q, choices:QUESTIONS[i].c, user, correctIdx, ok});
+  }
+  showResult(correct, review);
+}
+
+function showResult(score, review){
+  document.getElementById('quiz-card').style.display='none';
+  const area = document.getElementById('result-area');
+  area.style.display='block';
+  const title = document.getElementById('score-title');
+  title.textContent = `You scored ${score} out of ${total}`;
+  const pct = Math.round((score/total)*100);
+  document.getElementById('score-summary').textContent = `Percentage: ${pct}%`;
+
+  const list = document.getElementById('review-list'); list.innerHTML='';
+  review.forEach(item=>{
+    const div = document.createElement('div'); div.className='q-review';
+    const head = document.createElement('div'); head.style.fontWeight='700'; head.textContent = `${item.i+1}. ${item.q}`;
+    const userAns = document.createElement('div'); userAns.style.marginTop='6px';
+    const ua = item.user===null? 'No answer' : String.fromCharCode(65+item.user)+'. '+item.choices[item.user];
+    const ca = String.fromCharCode(65+item.correctIdx)+'. '+item.choices[item.correctIdx];
+    userAns.innerHTML = `<div><strong>Your answer:</strong> ${ua}</div><div style="margin-top:4px"><strong>Correct answer:</strong> ${ca}</div>`;
+    if(item.ok) userAns.style.color='lightgreen'; else userAns.style.color='#fca5a5';
+    div.appendChild(head); div.appendChild(userAns);
+    list.appendChild(div);
+  });
+}
+
+document.getElementById('retryBtn').addEventListener('click', ()=>{
+  // reset
+  state = { idx:0, answers: Array(total).fill(null) };
+  document.getElementById('result-area').style.display='none';
+  document.getElementById('quiz-card').style.display='block';
+  renderQuestion();
+});
+
+document.getElementById('exportBtn').addEventListener('click', ()=>{
+  const data = {answers: state.answers, questions: QUESTIONS};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'cos101_module1-2_results.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+
+// init
+renderQuestion();
+</script>
+
+
+</body>
+</html>
